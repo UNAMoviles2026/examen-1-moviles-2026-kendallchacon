@@ -1,0 +1,138 @@
+api_contracts:
+  system: "CoworkSpace App"
+  version: "1.0"
+  description: >
+    Contratos API conceptuales para la aplicación de espacios de coworking.
+    Estos endpoints permiten gestionar reservas desde la aplicación móvil
+    mediante una API REST usando HTTPS y JSON.
+
+  endpoints:
+    - name: "Crear reserva"
+      description: >
+        Permite crear una reserva para un espacio de coworking disponible,
+        indicando usuario, espacio, fecha, horario y cantidad de personas.
+      method: "POST"
+      path: "/api/v1/reservas"
+
+      request:
+        content_type: "application/json"
+        body:
+          userId:
+            type: "integer"
+            required: true
+            example: 10
+          spaceId:
+            type: "integer"
+            required: true
+            example: 2
+          reservationDate:
+            type: "string"
+            format: "date"
+            required: true
+            example: "2026-04-25"
+          startTime:
+            type: "string"
+            format: "HH:mm"
+            required: true
+            example: "09:00"
+          endTime:
+            type: "string"
+            format: "HH:mm"
+            required: true
+            example: "12:00"
+          numberOfPeople:
+            type: "integer"
+            required: true
+            example: 3
+
+      responses:
+        201:
+          description: "Reserva creada exitosamente"
+          body:
+            reservationId:
+              type: "integer"
+              example: 101
+            status:
+              type: "string"
+              example: "CONFIRMED"
+            message:
+              type: "string"
+              example: "La reserva fue registrada correctamente."
+
+        400:
+          description: "Solicitud inválida"
+          body:
+            error:
+              type: "string"
+              example: "Los datos enviados no son válidos."
+
+        409:
+          description: "Espacio no disponible"
+          body:
+            error:
+              type: "string"
+              example: "El espacio ya se encuentra reservado en ese horario."
+
+    - name: "Actualizar reserva"
+      description: >
+        Permite modificar una reserva existente, cambiando fecha, horario
+        o cantidad de personas, siempre que no exista conflicto de disponibilidad.
+      method: "PUT"
+      path: "/api/v1/reservas/{id}"
+
+      path_parameters:
+        id:
+          type: "integer"
+          required: true
+          example: 101
+
+      request:
+        content_type: "application/json"
+        body:
+          reservationDate:
+            type: "string"
+            format: "date"
+            required: true
+            example: "2026-04-26"
+          startTime:
+            type: "string"
+            format: "HH:mm"
+            required: true
+            example: "14:00"
+          endTime:
+            type: "string"
+            format: "HH:mm"
+            required: true
+            example: "16:00"
+          numberOfPeople:
+            type: "integer"
+            required: true
+            example: 2
+
+      responses:
+        200:
+          description: "Reserva actualizada exitosamente"
+          body:
+            reservationId:
+              type: "integer"
+              example: 101
+            status:
+              type: "string"
+              example: "UPDATED"
+            message:
+              type: "string"
+              example: "La reserva fue actualizada correctamente."
+
+        404:
+          description: "Reserva no encontrada"
+          body:
+            error:
+              type: "string"
+              example: "No existe una reserva con el identificador indicado."
+
+        409:
+          description: "Conflicto de horario"
+          body:
+            error:
+              type: "string"
+              example: "El nuevo horario seleccionado no está disponible."
