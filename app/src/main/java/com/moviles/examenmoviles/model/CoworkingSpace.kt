@@ -1,5 +1,7 @@
 package com.moviles.examenmoviles.model
 
+import androidx.annotation.DrawableRes
+
 data class CoworkingSpace(
     val id: String,
     val name: String,
@@ -8,5 +10,5 @@ data class CoworkingSpace(
     val capacity: Int,
     val isAvailable: Boolean,
     val description: String,
-    val imageUrl: String
+    @DrawableRes val imageRes: Int
 )

@@ -1,5 +1,6 @@
 package com.moviles.examenmoviles.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,9 +19,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import com.moviles.examenmoviles.model.CoworkingSpace
 
 @Composable
@@ -46,8 +47,8 @@ fun SpaceCard(
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AsyncImage(
-                model = space.imageUrl,
+            Image(
+                painter = painterResource(id = space.imageRes),
                 contentDescription = null,
                 modifier = Modifier
                     .size(80.dp)
@@ -68,7 +69,7 @@ fun SpaceCard(
                 Text(
                     text = space.location,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.secondary
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 AvailabilityBadge(isAvailable = space.isAvailable)
@@ -79,13 +80,13 @@ fun SpaceCard(
             ) {
                 Text(
                     text = "$${space.pricePerHour}/hr",
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "Cap: ${space.capacity}",
-                    style = MaterialTheme.typography.labelMedium
+                    style = MaterialTheme.typography.bodySmall
                 )
             }
         }
